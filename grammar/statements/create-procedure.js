@@ -57,7 +57,7 @@ export default {
       $.keyword_begin,
       repeat1(
         seq(
-          $._function_body_statement,
+          $._plpgsql_body_statement,
           ';',
         ),
       ),
@@ -80,7 +80,7 @@ export default {
     seq(
       $.keyword_as,
       alias($._dollar_quoted_string_start_tag, $.dollar_quote),
-      $._function_body_statement,
+      $._plpgsql_body_statement,
       optional(';'),
       alias($._dollar_quoted_string_end_tag, $.dollar_quote),
     ),

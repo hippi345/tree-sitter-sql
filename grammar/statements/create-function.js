@@ -107,6 +107,13 @@ export default {
     $._function_return,
   ),
 
+  // A dollar-quoted PL/pgSQL body can use a bare RETURN with no expression,
+  // for example in a procedure or a function that returns void.
+  _plpgsql_body_statement: $ => choice(
+    $._function_body_statement,
+    $.keyword_return,
+  ),
+
   _tsql_function_body_statement: $ => seq(
     optional($.keyword_as),
     $.keyword_begin,
@@ -153,7 +160,7 @@ export default {
       $.keyword_begin,
       repeat1(
         seq(
-          $._function_body_statement,
+          $._plpgsql_body_statement,
           ';',
         ),
       ),
@@ -174,7 +181,7 @@ export default {
     seq(
       $.keyword_as,
       alias($._dollar_quoted_string_start_tag, $.dollar_quote),
-      $._function_body_statement,
+      $._plpgsql_body_statement,
       optional(';'),
       alias($._dollar_quoted_string_end_tag, $.dollar_quote),
     ),
